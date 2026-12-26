@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: skill-scraper
+
+  docker:
+    compose:
+      lifecycle-management: start_only
+
+  task:
+    scheduling:
+      pool:
+        size: 8
+
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: password
+
+scraper:
+  auto-schedule-enabled: false
+  extractor-mode: REGEX # REGEX | AI
+  allow-unknown-skill-tags: false
+  initial-delay-ms: 15000
+  schedule-rate-ms: 14400000
+  keywords:
+    - Software Engineer
+    - Backend
+    - Frontend
+    - Fullstack
+    - Java
+    - Python
+    - JavaScript
+    - DevOps
+    - Data Engineer
+    - QA Engineer
+  locations:
+    - Poland
+  seniority-levels:
+    - INTERN
+    - JUNIOR
+  max-pages: 20
+  hours-old: 720
+
+  rate-limit:
+    min-delay-ms: 6000
+    max-delay-ms: 11000
+    page-delay-ms: 8000
+    connect-timeout-ms: 10000
+    read-timeout-ms: 15000
+    max-retries: 3
+    initial-backoff-ms: 6000
+
+  proxy:
+    # DIRECT | PROXIES | DISABLED
+    mode: DIRECT
+    refresh-rate-ms: 1800000
+    validation-concurrency: 40
+    validation-timeout-ms: 5000
+    max-pool-candidates: 15
+    sources:
+      - https://api.proxyscrape.com/v4/free-proxy-list/get?protocol=http&timeout=10000&country=all&ssl=yes&anonymity=all&limit=500&request=displayproxies
+      - https://proxylist.geonode.com/api/proxy-list?page=1&limit=500&sort_by=responseTime&sort_type=asc
+      - https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/https/data.txt
+      - https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt
+
+  linkedin:
+    mode: DIRECT
+
+  justjoinit:
+    mode: DIRECT
+    base-url: https://justjoin.it/api/candidate-api/offers
+    web-base-url: https://justjoin.it
+
+  nofluffjobs:
+    mode: DIRECT
+    base-url: https://nofluffjobs.com
+
+  ai:
+    # OpenAI-compatible endpoint (Docker Model Runner, Ollama, OpenAI, Google Gemini, Anthropic Claude, OpenRouter)
+    base-url: http://localhost:12434/engines/llama.cpp/v1
+    model: docker.io/ai/qwen2.5:7B-Q4_0
+    api-key: ""
+    timeout-ms: 45000

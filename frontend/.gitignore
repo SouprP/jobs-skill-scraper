@@ -1,0 +1,8 @@
+# dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# local env overrides and logs
+*.local
+*.log

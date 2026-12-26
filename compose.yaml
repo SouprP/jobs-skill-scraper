@@ -1,13 +1,117 @@
 services:
   neo4j:
-    image: 'neo4j:latest'
+    image: neo4j:latest
+    restart: unless-stopped
     environment:
-      - 'NEO4J_AUTH=neo4j/password'
-    ports:
-      - "7474:7474"
-      - "7687:7687"
+      NEO4J_AUTH: "neo4j/password"
+    volumes:
+      - neo4j_data:/data
+    # internal only (uncomment ports below if you want local neo4j browser / intellij access)
+    # ports:
+    #   - "127.0.0.1:7474:7474"
+    #   - "127.0.0.1:7687:7687"
+    networks:
+      - internal_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
 
   redis:
     image: redis:8-alpine3.23
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - internal_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    # no host ports published: only frontend (via nginx /api) and future mcp on internal_net can reach it
+    environment:
+      SERVER_PORT: "8080"
+      SPRING_DOCKER_COMPOSE_ENABLED: "false"
+      SPRING_NEO4J_URI: "bolt://neo4j:7687"
+      SPRING_NEO4J_AUTHENTICATION_USERNAME: "neo4j"
+      SPRING_NEO4J_AUTHENTICATION_PASSWORD: "password"
+      SPRING_DATA_REDIS_HOST: "redis"
+      SPRING_DATA_REDIS_PORT: "6379"
+      SCRAPER_AI_BASE_URL: "http://host.docker.internal:12434/engines/llama.cpp/v1"
+      SCRAPER_AI_MODEL: "docker.io/ai/qwen2.5:7B-Q4_0"
+      SCRAPER_AI_API_KEY: ""
+    # lets backend call local docker model runner / ollama running on the host
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - internal_net # private network shared with neo4j, redis, frontend, and future mcp
+      - egress_net   # outbound-only internet access for scraping job boards and proxy lists
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$$SERVER_PORT/api/scraper/status >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    # bind to loopback only so the local ui is never exposed on the lan
     ports:
-      - "6379:6379"
+      - "127.0.0.1:5173:80"
+    environment:
+      BACKEND_HOST: "backend"
+      BACKEND_PORT: "8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - frontend_net
+      - internal_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # future mcp server — joins internal_net to talk to backend directly
+  # mcp:
+  #   build: ./mcp
+  #   restart: unless-stopped
+  #   ports:
+  #     - "127.0.0.1:8090:8090"
+  #   environment:
+  #     BACKEND_HOST: "backend"
+  #     BACKEND_PORT: "8080"
+  #   depends_on:
+  #     backend:
+  #       condition: service_healthy
+  #   networks:
+  #     - frontend_net
+  #     - internal_net
+
+networks:
+  internal_net:
+    driver: bridge
+    internal: true # no external/internet routing
+  egress_net:
+    driver: bridge
+  frontend_net:
+    driver: bridge
+
+volumes:
+  neo4j_data:
+  redis_data:

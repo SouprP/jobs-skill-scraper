@@ -1,0 +1,10 @@
+# exclude local dependencies, dist output, and repo metadata from docker build context
+node_modules/
+dist/
+.vite/
+.git
+.gitignore
+.dockerignore
+*.md
+*.log
+*.local

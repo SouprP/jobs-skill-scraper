@@ -1,0 +1,9 @@
+# exclude local build artifacts and repo metadata from docker build context
+target/
+.git
+.gitignore
+.dockerignore
+.idea/
+*.iml
+*.log
+*.md

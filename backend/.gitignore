@@ -1,0 +1,13 @@
+# maven build output
+target/
+
+# compiled artifacts and logs
+*.class
+*.jar
+*.log
+hs_err_pid*
+replay_pid*
+
+# ide metadata
+.idea/
+*.iml

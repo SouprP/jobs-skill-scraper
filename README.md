@@ -37,7 +37,12 @@ It pulls public job listings from **LinkedIn**, **JustJoinIT**, and **NoFluffJob
 ```bash
 git clone https://github.com/SouprP/jobs-skill-scraper.git
 cd jobs-skill-scraper
+
+# without mcp-server
 docker compose up -d
+
+# with mcp-server
+docker compose --profile mcp up -d
 ```
 
 Wait a moment for everything to start, then open:
@@ -65,6 +70,13 @@ mvn spring-boot:run
 cd frontend
 pnpm install
 pnpm dev
+```
+
+```bash
+# terminal 3: mcp-server (runs on http://localhost:8090)
+cd mcp-server
+uv sync
+uv run mcp-server
 ```
 
 ## Screenshots

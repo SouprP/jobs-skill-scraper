@@ -1,0 +1,7 @@
+# exclude local virtualenv and cache files from docker build context
+.venv/
+__pycache__/
+*.pyc
+.git
+.gitignore
+.dockerignore

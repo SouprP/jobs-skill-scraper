@@ -52,10 +52,10 @@ export function ExportPage() {
       jsonUrl: api.exportUrls.skills({ format: 'json', ...common }),
     },
     {
-      title: 'Skill Co-Occurrences',
-      scope: `Edges ≥ ${minWeight}`,
+      title: 'Skill Links',
+      scope: `Links ≥ ${minWeight}`,
       description:
-        'Pairwise skill edge weights (source, target, weight).',
+        'Linked skill pairs and how many jobs mention both (source, target, weight).',
       icon: GitFork,
       csvUrl: api.exportUrls.cooccurrences({ format: 'csv', minWeight, ...common }),
       jsonUrl: api.exportUrls.cooccurrences({ format: 'json', minWeight, ...common }),
@@ -64,7 +64,7 @@ export function ExportPage() {
       title: 'Full Graph Snapshot',
       scope: 'Combined bundle',
       description:
-        'Single JSON snapshot combining filtered skills, co-occurrence edges, jobs, and export metadata from the same time window.',
+        'Single JSON snapshot combining filtered skills, skill links, jobs, and export metadata from the same time window.',
       icon: FileJson,
       csvUrl: null,
       jsonUrl: api.exportUrls.snapshot({ minWeight, ...common }),

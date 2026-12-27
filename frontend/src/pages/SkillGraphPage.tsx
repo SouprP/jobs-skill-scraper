@@ -22,7 +22,7 @@ interface SkillGraphPageProps {
 type RelatedSortKey = 'skill' | 'weight' | 'jobCount';
 
 /**
- * Interactive skill co-occurrence graph explorer paired with a sortable related-skills inspector.
+ * Interactive skill links graph explorer paired with a sortable linked-skills inspector.
  */
 export function SkillGraphPage({
   initialSkillId,
@@ -178,7 +178,7 @@ export function SkillGraphPage({
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-baseline gap-2.5">
-          <h2 className="text-base font-bold text-[#1F2937]">Skill Co-Occurrence Graph</h2>
+          <h2 className="text-base font-bold text-[#1F2937]">Skills Graph</h2>
           <span className="text-xs text-[#6B7280] font-mono">
             {displayGraph.nodes.length} nodes · {displayGraph.edges.length} edges
           </span>
@@ -248,7 +248,7 @@ export function SkillGraphPage({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-start">
         <div className="xl:col-span-8">
           <Panel
-            title="Co-Occurrence Network"
+            title="Skill Graph"
             meta={<span>{hasActiveScopeFilter ? 'Filtered scope' : 'All jobs'}</span>}
             noBodyPadding
           >
@@ -311,10 +311,10 @@ export function SkillGraphPage({
 
                 <div className="flex-1 overflow-y-auto">
                   {loadingRelated ? (
-                    <p className="text-xs text-[#6B7280] p-3">Loading co-occurrences...</p>
+                    <p className="text-xs text-[#6B7280] p-3">Loading linked skills...</p>
                   ) : sortedRelated.length === 0 ? (
                     <p className="text-xs text-[#6B7280] p-3">
-                      No co-occurring skills found for the active filters.
+                      No linked skills found for the active filters.
                     </p>
                   ) : (
                     <table className="table">
@@ -334,7 +334,7 @@ export function SkillGraphPage({
                               onClick={() => toggleRelSort('skill')}
                               className="inline-flex items-center hover:text-[#1F2937] cursor-pointer"
                             >
-                              Co-Occurring Skill {renderSortIcon('skill')}
+                              Linked Skill {renderSortIcon('skill')}
                             </button>
                           </th>
                           <th
@@ -424,7 +424,7 @@ export function SkillGraphPage({
               </div>
             ) : (
               <div className="p-6 text-center text-xs text-[#6B7280] leading-relaxed">
-                Click any skill node in the network to inspect its co-occurrence counts and jump to
+                Click any skill node in the network to inspect its linked skills and jump to
                 matching postings.
               </div>
             )}

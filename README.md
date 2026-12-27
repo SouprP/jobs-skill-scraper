@@ -35,8 +35,8 @@ It pulls public job listings from **LinkedIn**, **JustJoinIT**, and **NoFluffJob
 
 ### Docker
 ```bash
-git clone https://github.com/SouprP/skill-scraper.git
-cd skill-scraper
+git clone https://github.com/SouprP/jobs-skill-scraper.git
+cd jobs-skill-scraper
 docker compose up -d
 ```
 
@@ -50,8 +50,8 @@ http://localhost:5173
 
 Make sure **Neo4j** and **Redis** are running, then start the backend and frontend in two terminals:
 ```bash
-git clone https://github.com/SouprP/skill-scraper.git
-cd skill-scraper
+git clone https://github.com/SouprP/jobs-skill-scraper.git
+cd jobs-skill-scraper
 ```
 
 ```bash

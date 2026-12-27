@@ -24,7 +24,9 @@ def _api_request(
 ) -> Any:
     """Sends an HTTP request to the private Spring Boot backend and returns parsed JSON."""
     # drop unset optional filters before sending query params
-    clean_params = {k: v for k, v in (params or {}).items() if v is not None and v != ""}
+    clean_params = {
+        k: v for k, v in (params or {}).items() if v is not None and v != ""
+    }
     with httpx.Client(base_url=BACKEND_URL, timeout=timeout) as client:
         response = client.request(method, path, params=clean_params)
         # 409 on /api/scraper/run returns a normal status payload when a scrape is already active

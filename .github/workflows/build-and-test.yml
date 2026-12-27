@@ -1,8 +1,12 @@
 # This workflow is used for running unit tests for the backend and linting.
 
-name: Run CI
+name: Build and run tests
 
-on: [push]
+on:
+  push:
+    branches:
+      - "main"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,3 +30,16 @@ jobs:
       - name: Run unit tests
         working-directory: backend
         run: mvn -B test
+
+      - name: Setup uv & Python 3.14
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.14'
+          enable-cache: true
+          cache-dependency-glob: 'mcp-server/uv.lock'
+
+      - name: Linting
+        working-directory: mcp-server
+        run: |
+          uvx ruff check .
+          uvx ruff format --check .

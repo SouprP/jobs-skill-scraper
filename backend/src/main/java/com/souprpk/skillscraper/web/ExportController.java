@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * REST endpoints exporting filtered Neo4j jobs, skills, co-occurrence edges, and combined snapshots
+ * REST endpoints exporting filtered Neo4j jobs, skills, skill links, and combined snapshots
  * as downloadable RFC-4180 CSV or pretty-printed JSON attachments.
  */
 @RestController
@@ -85,7 +85,7 @@ public class ExportController {
     }
 
     /**
-     * Exports a combined JSON snapshot of filtered jobs, skills, co-occurrence edges, and summary counts
+     * Exports a combined JSON snapshot of filtered jobs, skills, skill links, and summary counts
      * from the same time window.
      */
     @GetMapping("/snapshot")

@@ -39,7 +39,7 @@ const NODE_PALETTE = [
 ];
 
 /**
- * Interactive 2D canvas force-directed graph for skill co-occurrences.
+ * Interactive 2D canvas force-directed graph for linked skills.
  * Supports pan, zoom, node dragging, idle sleep/wake rendering, and prefers-reduced-motion.
  */
 export function SkillGraphCanvas({
